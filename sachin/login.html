@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Mishra Industries Limited</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-gray-100 min-h-screen flex items-center justify-center p-4">
+
+    <div class="bg-white w-full max-w-5xl rounded-3xl shadow-2xl flex overflow-hidden animate__animated animate__fadeIn">
+        
+        <div class="hidden lg:flex lg:w-1/2 bg-blue-900 p-12 flex-col justify-center text-white relative">
+            <div class="relative z-10">
+                <h2 class="text-4xl font-black mb-6 uppercase tracking-tighter">
+                    Mishra Industries <br><span class="text-orange-500">E-Store</span>
+                </h2>
+                <p class="text-blue-200 text-lg mb-8 leading-relaxed">
+                    A premier destination for high-quality electrical components. Supplying mass production solutions and industrial-grade equipment since 2006.
+                </p>
+                <div class="space-y-4">
+                    <div class="flex items-center text-sm">
+                        <i class="fas fa-check-circle text-orange-500 mr-3"></i>
+                        <span>Premium Switchgear & Protection</span>
+                    </div>
+                    <div class="flex items-center text-sm">
+                        <i class="fas fa-check-circle text-orange-500 mr-3"></i>
+                        <span>Certified Industrial Wires & Cables</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="w-full lg:w-1/2 p-8 md:p-12">
+            <div class="mb-10 text-center lg:text-left">
+                <h3 class="text-3xl font-bold text-gray-800">Welcome Back</h3>
+                <p class="text-gray-400 mt-2">Please select your login type</p>
+            </div>
+
+            <div class="account-type-group flex gap-4 mb-8">
+                <div class="type-option flex-1">
+                    <input type="radio" id="loginTypeCustomer" name="loginType" value="customer" checked onclick="toggleLoginFields()">
+                    <label for="loginTypeCustomer" class="type-label block text-center p-3 bg-gray-50 border-2 rounded-xl cursor-pointer font-bold transition text-xs tracking-widest">
+                        CUSTOMER
+                    </label>
+                </div>
+                <div class="type-option flex-1">
+                    <input type="radio" id="loginTypeRetail" name="loginType" value="retail" onclick="toggleLoginFields()">
+                    <label for="loginTypeRetail" class="type-label block text-center p-3 bg-gray-50 border-2 rounded-xl cursor-pointer font-bold transition text-xs tracking-widest">
+                        RETAILER
+                    </label>
+                </div>
+            </div>
+
+            <form class="space-y-2">
+                <h4 id="loginTitle" class="text-xs font-black text-blue-900 mb-4 uppercase tracking-widest">Customer Login</h4>
+                
+                <div id="loginBusinessGroup" class="relative-input-group hidden">
+                    <input type="text" id="loginBusiness" placeholder=" " class="floating-input">
+                    <label for="loginBusiness" class="floating-label uppercase text-[10px] tracking-widest">Business Name</label>
+                </div>
+
+                <div class="relative-input-group">
+                    <input type="email" id="loginEmail" placeholder=" " class="floating-input" required>
+                    <label for="loginEmail" class="floating-label uppercase text-[10px] tracking-widest">Email Address</label>
+                </div>
+
+                <div class="relative-input-group">
+                    <input type="password" id="loginPass" placeholder=" " class="floating-input" required>
+                    <label for="loginPass" class="floating-label uppercase text-[10px] tracking-widest">Password</label>
+                </div>
+
+                <button type="button" class="w-full bg-orange-500 text-white font-bold py-4 rounded-xl hover:bg-orange-600 transition shadow-lg mt-6 transform active:scale-95">
+                    Login to Shop
+                </button>
+            </form>
+
+            <div class="mt-10 text-center">
+                <span class="text-gray-400 text-sm">New customer?</span>
+                <a href="register.html" class="text-blue-900 font-bold text-sm ml-1 hover:underline">Create Account</a>
+            </div>
+        </div>
+    </div>
+
+    <button type="button" onclick="handleLogin()" class="w-full bg-orange-500 text-white font-bold py-4 rounded-xl hover:bg-orange-600 transition shadow-lg mt-6 transform active:scale-95">
+    Login to Shop
+</button>
+
+<script>
+    function handleLogin() {
+        // Capture inputs
+        const email = document.getElementById('loginEmail').value;
+        const pass = document.getElementById('loginPass').value;
+        const loginType = document.querySelector('input[name="loginType"]:checked').value;
+
+        // Retrieve the Mishra User Database
+        const users = JSON.parse(localStorage.getItem("Mishra_Users")) || [];
+
+        // Validation: Find matching user
+        const user = users.find(u => u.email === email && u.password === pass);
+
+        if (user) {
+            // Check if the account type matches the login type (e.g., a Customer cannot login as a Retailer)
+            if (user.accountType !== loginType) {
+                alert(`This email is registered as a ${user.accountType.toUpperCase()}. Please select the correct type.`);
+                return;
+            }
+
+            // Create a session to keep the user logged in
+            localStorage.setItem("Mishra_Session", JSON.stringify(user));
+            
+            alert(`Welcome back to Mishra Industries, ${user.name}!`);
+            window.location.href = 'index.html'; // Redirect to home
+        } else {
+            alert("Invalid email or password. Please try again.");
+        }
+    }
+
+    // Toggle function for UI visual feedback (already in your code, keeping it for connection)
+    function toggleLoginFields() {
+        const isRetail = document.getElementById('loginTypeRetail').checked;
+        const businessGroup = document.getElementById('loginBusinessGroup');
+        const title = document.getElementById('loginTitle');
+
+        if (isRetail) {
+            businessGroup.classList.remove('hidden');
+            title.innerText = "Retailer Login";
+        } else {
+            businessGroup.classList.add('hidden');
+            title.innerText = "Customer Login";
+        }
+    }
+</script>
+</body>
+</html>

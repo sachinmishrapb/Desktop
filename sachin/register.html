@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | Mishra Industries Limited</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-gray-100 min-h-screen flex items-center justify-center p-4">
+
+    <div class="bg-white w-full max-w-4xl rounded-3xl shadow-2xl overflow-hidden animate__animated animate__zoomIn">
+        <div class="p-10 md:p-16">
+            <div class="text-center mb-10">
+                <h3 class="text-3xl font-bold text-gray-800">Create Your Account</h3>
+                <p class="text-gray-400 mt-2">Join Mishra Industries for premium electricals</p>
+            </div>
+
+            <div class="mb-8">
+                <div class="account-type-group flex gap-4">
+                    <div class="type-option flex-1">
+                        <input type="radio" id="typeCustomer" name="accType" value="customer" checked onclick="toggleFields()">
+                        <label for="typeCustomer" class="type-label block text-center p-4 bg-gray-50 border-2 rounded-xl cursor-pointer font-bold transition">
+                            <i class="fas fa-user mr-2"></i> CUSTOMER
+                        </label>
+                    </div>
+                    <div class="type-option flex-1">
+                        <input type="radio" id="typeRetail" name="accType" value="retail" onclick="toggleFields()">
+                        <label for="typeRetail" class="type-label block text-center p-4 bg-gray-50 border-2 rounded-xl cursor-pointer font-bold transition">
+                            <i class="fas fa-store mr-2"></i> RETAILER
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <form class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-2">
+                <div class="relative-input-group">
+                    <input type="text" id="regName" placeholder=" " class="floating-input" required>
+                    <label for="regName" class="floating-label uppercase text-[10px] tracking-widest">Full Name</label>
+                </div>
+
+                <div id="businessField" class="relative-input-group hidden">
+                    <input type="text" id="regCompany" placeholder=" " class="floating-input">
+                    <label for="regCompany" class="floating-label uppercase text-[10px] tracking-widest">Business Name</label>
+                </div>
+
+                <div class="relative-input-group">
+                    <input type="email" id="regEmail" placeholder=" " class="floating-input" required>
+                    <label for="regEmail" class="floating-label uppercase text-[10px] tracking-widest">Email Address</label>
+                </div>
+
+                <div class="relative-input-group">
+                    <input type="tel" id="regPhone" placeholder=" " class="floating-input" required>
+                    <label for="regPhone" class="floating-label uppercase text-[10px] tracking-widest">Phone Number</label>
+                </div>
+
+                <div class="relative-input-group md:col-span-2">
+                    <input type="password" id="regPass" placeholder=" " class="floating-input" required>
+                    <label for="regPass" class="floating-label uppercase text-[10px] tracking-widest">Password</label>
+                </div>
+
+                <button type="button" class="md:col-span-2 bg-blue-900 text-white font-bold py-4 rounded-xl hover:bg-orange-500 transition shadow-lg mt-4">
+                    Register Now
+                </button>
+            </form>
+
+            <p class="text-center mt-8 text-sm text-gray-500">
+                Already registered? <a href="login.html" class="text-blue-900 font-bold hover:underline">Login here</a>
+            </p>
+            <button type="button" onclick="handleRegistration()" 
+    class="md:col-span-2 bg-blue-900 text-white font-bold py-4 rounded-xl hover:bg-orange-500 transition shadow-lg mt-4 transform active:scale-95">
+    Register Now
+</button>
+        </div>
+    </div>
+
+    <script>
+        function toggleFields() {
+            const isRetail = document.getElementById('typeRetail').checked;
+            const businessField = document.getElementById('businessField');
+            
+            if (isRetail) {
+                businessField.classList.remove('hidden');
+                // Force the layout to span 2 columns if retail, or stay 1
+                businessField.classList.add('animate__animated', 'animate__fadeInDown');
+            } else {
+                businessField.classList.add('hidden');
+            }
+        }
+        
+        // Run once on load to ensure correct state
+        window.onload = toggleFields;
+    </script>
+</body>
+</html>
